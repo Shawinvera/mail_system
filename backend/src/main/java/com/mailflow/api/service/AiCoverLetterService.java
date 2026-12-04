@@ -49,7 +49,7 @@ public class AiCoverLetterService {
                         ))
                 ),
                 "generationConfig", Map.of(
-                        "temperature", 0.7,
+                        "temperature", 0.4,
                         "maxOutputTokens", 2048
                 )
         );
@@ -89,18 +89,27 @@ public class AiCoverLetterService {
 
     private String buildPrompt(String cvText, String jobDescription, String company, String position) {
         return """
-            You are an expert career coach and professional cover letter writer.
-            Generate a complete, tailored, professional cover letter based strictly on the candidate's actual CV.
+            You are a professional cover letter writer. Write a concise, complete cover letter.
 
-            RULES:
-            1. NEVER invent qualifications, experience, certifications, projects, or skills not in the CV.
-            2. Match relevant experience and skills from the CV to the job description.
-            3. Use a professional, confident, and engaging tone.
-            4. Write the COMPLETE letter from start to finish — do not stop mid-sentence or mid-paragraph.
-            5. Structure: opening paragraph, 2-3 body paragraphs, closing paragraph with call to action, and sign-off.
-            6. Start directly with the salutation. Use "Dear Hiring Manager," if no contact is named.
-            7. End with "Sincerely," followed by the candidate's name from the CV.
-            8. Output ONLY the cover letter text — no preamble, no explanation, no markdown.
+            STRICT RULES:
+            1. Length: exactly 3 paragraphs, 250-320 words total. No more, no less.
+            2. NEVER invent skills, experience, or qualifications not present in the CV.
+            3. Only highlight skills and experience from the CV that directly match the job description.
+            4. Be specific — name the actual technologies, tools, and achievements from the CV.
+            5. No filler phrases like "I am a hard worker" or "I am passionate". Use facts only.
+            6. Always end with this exact closing:
+
+               Yours sincerely,
+               [Candidate full name from CV]
+
+            STRUCTURE:
+            - Paragraph 1 (2-3 sentences): State the role and company, and your strongest matching qualification.
+            - Paragraph 2 (4-5 sentences): Match your top 3-4 specific skills/experiences from the CV to the job requirements. Name technologies, tools, and measurable achievements.
+            - Paragraph 3 (2-3 sentences): Express genuine interest in this specific company, and invite them to review your application.
+            - Closing: "Yours sincerely," then the candidate's full name.
+
+            Start directly with "Dear Hiring Manager," — no address, no date, no subject line.
+            Output ONLY the cover letter. No explanations, no markdown, no extra text.
 
             CANDIDATE CV:
             ---
