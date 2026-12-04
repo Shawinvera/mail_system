@@ -1,0 +1,212 @@
+<div class="career-assistant">
+  <!-- Header -->
+  <div class="ca-header">
+    <h1>
+      <svg class="ca-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+        <path d="M12 3c5 0 9 3.6 9 8s-4 8-9 8c-1.3 0-2.5-.2-3.6-.7L3 20l1.7-5.4C3.6 13.5 3 11.8 3 11c0-4.4 4-8 9-8Z"/>
+        <path d="M9 11h.01M12 11h.01M15 11h.01"/>
+      </svg>
+      AI Career Assistant
+    </h1>
+    <p>Generate tailored cover letters based on your CV and job descriptions</p>
+  </div>
+
+  <!-- Alert Messages -->
+  @if (errorMessage()) {
+    <div class="alert alert-error">{{ errorMessage() }}</div>
+  }
+  @if (successMessage()) {
+    <div class="alert alert-success">{{ successMessage() }}</div>
+  }
+
+  <!-- Step 1: Upload CV -->
+  @if (activeStep() === 'upload') {
+    <div class="ca-section">
+      <div class="ca-card">
+        <div class="ca-card-header">
+          <h2>Step 1: Upload Your CV</h2>
+          <span class="step-badge">1/3</span>
+        </div>
+        <div class="ca-card-body">
+          <p class="ca-description">
+            Upload your CV once to create a reusable professional profile. We support PDF and DOCX formats.
+          </p>
+          <div class="file-upload-area">
+            <input
+              type="file"
+              id="cv-upload"
+              accept=".pdf,.docx"
+              (change)="onFileSelected($event)"
+              [disabled]="uploadingCv()"
+            />
+            <label for="cv-upload" class="file-upload-label">
+              @if (uploadingCv()) {
+                <span class="spinner"></span>
+                <span>Uploading...</span>
+              } @else {
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                </svg>
+                <span>Choose PDF or DOCX file</span>
+              }
+            </label>
+          </div>
+          @if (cvProfile()) {
+            <div class="cv-info">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Z"/>
+                <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
+              </svg>
+              <div>
+                <strong>{{ cvProfile()!.fileName }}</strong>
+                <small>Uploaded {{ cvProfile()!.uploadedAt | date:'short' }}</small>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Step 2: Generate Cover Letter -->
+  @if (activeStep() === 'generate') {
+    <div class="ca-section">
+      <div class="ca-card">
+        <div class="ca-card-header">
+          <h2>Step 2: Paste Job Description</h2>
+          <span class="step-badge">2/3</span>
+        </div>
+        <div class="ca-card-body">
+          @if (cvProfile()) {
+            <div class="cv-status">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 6 9 17l-5-5"/>
+              </svg>
+              <span>Using CV: {{ cvProfile()!.fileName }}</span>
+            </div>
+          }
+          <form (ngSubmit)="generateCoverLetter()">
+            <div class="form-group">
+              <label for="company">Company Name</label>
+              <input
+                id="company"
+                type="text"
+                [(ngModel)]="company"
+                name="company"
+                placeholder="e.g., Google"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="position">Position Title</label>
+              <input
+                id="position"
+                type="text"
+                [(ngModel)]="position"
+                name="position"
+                placeholder="e.g., Senior Software Engineer"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="jobDescription">Job Description</label>
+              <textarea
+                id="jobDescription"
+                [(ngModel)]="jobDescription"
+                name="jobDescription"
+                rows="10"
+                placeholder="Paste the full job description here..."
+                required
+              ></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" [disabled]="generating()">
+              @if (generating()) {
+                <span class="spinner"></span>
+                <span>Generating...</span>
+              } @else {
+                <span>Generate Cover Letter</span>
+              }
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Previous Cover Letters -->
+      @if (coverLetters().length > 0) {
+        <div class="ca-card previous-letters">
+          <div class="ca-card-header">
+            <h3>Previous Cover Letters</h3>
+          </div>
+          <div class="ca-card-body">
+            <div class="letter-list">
+              @for (letter of coverLetters(); track letter.id) {
+                <div class="letter-item" (click)="viewLetter(letter)">
+                  <div class="letter-info">
+                    <strong>{{ letter.position }}</strong>
+                    <small>{{ letter.company }} &bull; {{ letter.generatedAt | date:'short' }}</small>
+                  </div>
+                  <button
+                    type="button"
+                    class="btn-icon"
+                    (click)="deleteLetter(letter.id); $event.stopPropagation()"
+                    title="Delete"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                      <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                    </svg>
+                  </button>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Step 3: View/Edit Cover Letter -->
+  @if (activeStep() === 'view' && currentLetter()) {
+    <div class="ca-section">
+      <div class="ca-card">
+        <div class="ca-card-header">
+          <h2>Step 3: Review &amp; Export</h2>
+          <span class="step-badge">3/3</span>
+        </div>
+        <div class="ca-card-body">
+          <div class="letter-meta">
+            <strong>{{ currentLetter()!.position }}</strong>
+            <span>at {{ currentLetter()!.company }}</span>
+            <small>Generated {{ currentLetter()!.generatedAt | date:'medium' }}</small>
+          </div>
+
+          @if (editMode()) {
+            <textarea
+              class="letter-editor"
+              [(ngModel)]="editedContent"
+              name="editedContent"
+              rows="20"
+            ></textarea>
+            <div class="button-group">
+              <button type="button" class="btn btn-primary" (click)="saveEdit()">Save Changes</button>
+              <button type="button" class="btn btn-secondary" (click)="cancelEdit()">Cancel</button>
+            </div>
+          } @else {
+            <div class="letter-preview">{{ currentLetter()!.content }}</div>
+            <div class="button-group">
+              <button type="button" class="btn btn-primary" (click)="copyCoverLetter()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                Copy to Clipboard
+              </button>
+              <button type="button" class="btn btn-secondary" (click)="startEdit()">Edit</button>
+              <button type="button" class="btn btn-secondary" (click)="startNew()">New Cover Letter</button>
+              <button type="button" class="btn btn-secondary" (click)="backToGenerate()">Back</button>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>
