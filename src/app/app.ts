@@ -235,6 +235,12 @@ export class App {
     this.composeOpen.set(false);
   }
 
+  clearCompose(): void {
+    this.composeTo.set('');
+    this.composeSubject.set('');
+    this.composeBody.set('');
+  }
+
   sendMessage(event: Event): void {
     event.preventDefault();
     this.closeCompose();

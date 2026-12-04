@@ -1419,41 +1419,63 @@ h1 {
   letter-spacing: 1px;
   cursor: pointer;
 }
-.dialog-backdrop {
+/* ── Gmail-style compose window ─────────────────────────────────────────── */
+.compose-window {
   position: fixed;
-  z-index: 5;
-  inset: 0;
-  padding: 16px;
-  display: grid;
-  place-items: center;
-  background: rgba(26, 38, 33, 0.3);
-  backdrop-filter: blur(2px);
-}
-.compose-dialog {
-  width: min(520px, 100%);
-  border: 1px solid #e9eeea;
-  border-radius: 12px;
+  bottom: 0;
+  right: 24px;
+  width: 440px;
+  max-width: calc(100vw - 48px);
   background: #fff;
-  color: var(--ink);
-  box-shadow: 0 20px 70px rgba(26, 42, 35, 0.22);
+  border-radius: 12px 12px 0 0;
+  box-shadow: 0 8px 40px rgba(26, 42, 35, 0.22);
+  border: 1px solid #e2e8e2;
+  border-bottom: none;
+  z-index: 100;
+  /* hidden by default — slides up when open */
+  transform: translateY(calc(100% - 48px));
+  transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
 }
-.compose-form {
-  padding: 20px;
+.compose-window--open {
+  transform: translateY(0);
 }
-.compose-dialog-header {
-  margin-bottom: 14px;
+.compose-window-header {
+  height: 48px;
+  padding: 0 14px;
+  background: #202b2a;
+  color: #fff;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  cursor: pointer;
+  border-radius: 12px 12px 0 0;
+  user-select: none;
 }
-.compose-dialog-header h2 {
-  margin: 0;
-  font-size: 16px;
+.compose-window-header span {
+  font-size: 13px;
+  font-weight: 600;
 }
-.close-compose {
-  width: 27px;
-  height: 27px;
-  font-size: 18px;
+.compose-window-actions {
+  display: flex;
+  gap: 4px;
+}
+.compose-window-actions .icon-button {
+  width: 28px;
+  height: 28px;
+  color: rgba(255,255,255,0.75);
+  border-radius: 50%;
+}
+.compose-window-actions .icon-button:hover {
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+}
+.compose-window-actions .icon-button svg {
+  width: 15px;
+  height: 15px;
+}
+.compose-form {
+  padding: 0 16px 14px;
 }
 .compose-field {
   min-height: 40px;
@@ -1465,31 +1487,34 @@ h1 {
   font-size: 10px;
 }
 .compose-field span {
-  width: 40px;
+  width: 44px;
+  flex-shrink: 0;
 }
 .compose-field input,
 .compose-form textarea {
   width: 100%;
   border: 0;
   outline: 0;
-  resize: vertical;
+  resize: none;
   color: #45544d;
-  font-size: 11px;
-}
-.compose-body-label {
-  display: block;
-  margin: 13px 0 7px;
-  color: #8e9a94;
-  font-size: 10px;
+  font-size: 12px;
 }
 .compose-form textarea {
-  min-height: 125px;
+  display: block;
+  width: 100%;
+  min-height: 200px;
+  margin-top: 10px;
   padding: 0;
-  line-height: 1.6;
+  border: 0;
+  outline: 0;
+  resize: none;
+  color: #45544d;
+  font-size: 12px;
+  line-height: 1.65;
 }
 .compose-dialog-footer {
-  margin-top: 13px;
-  padding-top: 13px;
+  margin-top: 10px;
+  padding-top: 10px;
   border-top: 1px solid #eff2ef;
   display: flex;
   align-items: center;
@@ -1501,7 +1526,7 @@ h1 {
 }
 .send-button {
   height: 33px;
-  padding: 0 11px;
+  padding: 0 14px;
   border: 0;
   border-radius: 7px;
   display: inline-flex;
@@ -1509,7 +1534,7 @@ h1 {
   gap: 7px;
   background: var(--green);
   color: #fff;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   cursor: pointer;
 }
