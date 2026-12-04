@@ -50,7 +50,7 @@ public class AiCoverLetterService {
                 ),
                 "generationConfig", Map.of(
                         "temperature", 0.7,
-                        "maxOutputTokens", 1000
+                        "maxOutputTokens", 2048
                 )
         );
 
@@ -90,16 +90,17 @@ public class AiCoverLetterService {
     private String buildPrompt(String cvText, String jobDescription, String company, String position) {
         return """
             You are an expert career coach and professional cover letter writer.
-            Generate a tailored, professional cover letter based strictly on the candidate's actual CV.
+            Generate a complete, tailored, professional cover letter based strictly on the candidate's actual CV.
 
             RULES:
             1. NEVER invent qualifications, experience, certifications, projects, or skills not in the CV.
             2. Match relevant experience and skills from the CV to the job description.
             3. Use a professional, confident, and engaging tone.
-            4. Keep the letter between 300-400 words.
-            5. Structure: opening paragraph, 2-3 body paragraphs, closing paragraph.
+            4. Write the COMPLETE letter from start to finish — do not stop mid-sentence or mid-paragraph.
+            5. Structure: opening paragraph, 2-3 body paragraphs, closing paragraph with call to action, and sign-off.
             6. Start directly with the salutation. Use "Dear Hiring Manager," if no contact is named.
-            7. Output ONLY the cover letter text — no preamble, no explanation.
+            7. End with "Sincerely," followed by the candidate's name from the CV.
+            8. Output ONLY the cover letter text — no preamble, no explanation, no markdown.
 
             CANDIDATE CV:
             ---
