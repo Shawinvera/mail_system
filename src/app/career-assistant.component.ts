@@ -75,7 +75,7 @@ export class CareerAssistantComponent implements OnInit {
       },
       error: (err) => {
         this.uploadingCv.set(false);
-        const message = err.error?.message || 'Failed to upload CV. Please try again.';
+        const message = err.error?.detail || err.error?.message || 'Failed to upload CV. Please try again.';
         this.showError(message);
       },
     });
@@ -102,7 +102,7 @@ export class CareerAssistantComponent implements OnInit {
         },
         error: (err) => {
           this.generating.set(false);
-          const message = err.error?.message || 'Failed to generate cover letter. Please try again.';
+          const message = err.error?.detail || err.error?.message || 'Failed to generate cover letter. Please try again.';
           this.showError(message);
         },
       });
