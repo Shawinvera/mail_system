@@ -19,14 +19,18 @@ public class AiCoverLetterService {
 
     private static final Logger log = LoggerFactory.getLogger(AiCoverLetterService.class);
 
-    private static final String GEMINI_URL =
-            "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent";
+    private static final String GEMINI_BASE_URL =
+            "https://generativelanguage.googleapis.com/v1beta/models/";
 
     private final String apiKey;
+    private final String model;
     private final RestClient restClient;
 
-    public AiCoverLetterService(@Value("${gemini.api-key:}") String apiKey) {
+    public AiCoverLetterService(
+            @Value("${gemini.api-key:}") String apiKey,
+            @Value("${gemini.model:gemini-1.5-flash}") String model) {
         this.apiKey = apiKey;
+        this.model = model;
         this.restClient = RestClient.create();
     }
 
@@ -54,7 +58,7 @@ public class AiCoverLetterService {
             log.info("Generating cover letter for position: {} at {}", position, company);
 
             GeminiResponse response = restClient.post()
-                    .uri(GEMINI_URL + "?key=" + apiKey)
+                    .uri(GEMINI_BASE_URL + model + ":generateContent?key=" + apiKey)
                     .contentType(MediaType.APPLICATION_JSON)
                     .body(requestBody)
                     .retrieve()
