@@ -5,9 +5,13 @@ import com.mailflow.api.dto.CvProfileResponse;
 import com.mailflow.api.dto.GenerateCoverLetterRequest;
 import com.mailflow.api.dto.UpdateCoverLetterRequest;
 import com.mailflow.api.service.CareerAssistantService;
+import com.mailflow.api.service.CoverLetterExportService;
 import jakarta.validation.Valid;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -18,9 +22,12 @@ import java.util.List;
 public class CareerAssistantController {
 
     private final CareerAssistantService careerAssistantService;
+    private final CoverLetterExportService coverLetterExportService;
 
-    public CareerAssistantController(CareerAssistantService careerAssistantService) {
+    public CareerAssistantController(CareerAssistantService careerAssistantService,
+                                     CoverLetterExportService coverLetterExportService) {
         this.careerAssistantService = careerAssistantService;
+        this.coverLetterExportService = coverLetterExportService;
     }
 
     /**
@@ -90,5 +97,25 @@ public class CareerAssistantController {
             @RequestHeader("X-Session-Id") String sessionId,
             @PathVariable Long id) {
         careerAssistantService.deleteCoverLetter(sessionId, id);
+    }
+
+    /**
+     * Download a cover letter as a DOCX file.
+     */
+    @GetMapping("/cover-letters/{id}/export/docx")
+    public ResponseEntity<byte[]> exportAsDocx(
+            @RequestHeader("X-Session-Id") String sessionId,
+            @PathVariable Long id) {
+
+        byte[] docx = coverLetterExportService.exportAsDocx(sessionId, id);
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.parseMediaType(
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document"));
+        headers.setContentDisposition(
+                ContentDisposition.attachment().filename("cover-letter.docx").build());
+        headers.setContentLength(docx.length);
+
+        return ResponseEntity.ok().headers(headers).body(docx);
     }
 }

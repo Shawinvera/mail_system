@@ -168,6 +168,29 @@ export class CareerAssistantComponent implements OnInit {
     );
   }
 
+  downloadDocx(): void {
+    const letter = this.currentLetter();
+    if (!letter) return;
+
+    this.emailService.exportCoverLetterDocx(letter.id).subscribe({
+      next: (blob) => {
+        const fileName = `cover-letter-${letter.company}-${letter.position}`
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/-+$/, '') + '.docx';
+
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        a.click();
+        URL.revokeObjectURL(url);
+        this.showSuccess('Cover letter downloaded!');
+      },
+      error: () => this.showError('Failed to download cover letter.'),
+    });
+  }
+
   backToGenerate(): void {
     this.activeStep.set('generate');
     this.currentLetter.set(null);

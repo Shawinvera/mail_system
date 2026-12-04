@@ -128,6 +128,13 @@ export class EmailService {
     });
   }
 
+  exportCoverLetterDocx(id: number): Observable<Blob> {
+    return this.http.get(`${this.apiUrl}/career-assistant/cover-letters/${id}/export/docx`, {
+      headers: this.sessionHeaders(),
+      responseType: 'blob',
+    });
+  }
+
   // ── Email ─────────────────────────────────────────────────────────────────
 
   loadEmails(    options: {
