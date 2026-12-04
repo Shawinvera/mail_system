@@ -1,107 +1,119 @@
 package com.mailflow.api.service;
 
-import com.theokanning.openai.completion.chat.ChatCompletionRequest;
-import com.theokanning.openai.completion.chat.ChatMessage;
-import com.theokanning.openai.completion.chat.ChatMessageRole;
-import com.theokanning.openai.service.OpenAiService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestClient;
 
-import java.time.Duration;
 import java.util.List;
+import java.util.Map;
 
 /**
- * Uses OpenAI to generate a tailored cover letter based on the user's CV and a job description.
+ * Uses Google Gemini to generate a tailored cover letter
+ * based on the user's CV and a job description.
  */
 @Service
 public class AiCoverLetterService {
 
     private static final Logger log = LoggerFactory.getLogger(AiCoverLetterService.class);
 
-    private final OpenAiService openAiService;
-    private final String model;
+    private static final String GEMINI_URL =
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent";
 
-    public AiCoverLetterService(
-            @Value("${openai.api-key}") String apiKey,
-            @Value("${openai.model:gpt-4o-mini}") String model) {
-        this.model = model;
-        if (apiKey == null || apiKey.isBlank() || apiKey.equals("your-openai-key-here")) {
-            log.warn("OpenAI API key is not configured. Cover letter generation will not work.");
-            this.openAiService = null;
-        } else {
-            this.openAiService = new OpenAiService(apiKey, Duration.ofSeconds(60));
-        }
+    private final String apiKey;
+    private final RestClient restClient;
+
+    public AiCoverLetterService(@Value("${gemini.api-key:}") String apiKey) {
+        this.apiKey = apiKey;
+        this.restClient = RestClient.create();
     }
 
-    /**
-     * Generate a professional cover letter that matches the CV against the job description.
-     * Never invents qualifications.
-     */
     public String generateCoverLetter(String cvText, String jobDescription, String company, String position) {
-        if (openAiService == null) {
+        if (apiKey == null || apiKey.isBlank()) {
             throw new IllegalStateException(
-                    "OpenAI API is not configured. Please set openai.api-key in application.yml.");
+                    "Gemini API key is not configured. Please set the GEMINI_API_KEY environment variable.");
         }
 
-        String systemPrompt = """
-            You are an expert career coach and professional cover letter writer.
-            Your task is to create a tailored, professional cover letter based strictly on the candidate's actual CV.
-            
-            RULES:
-            1. NEVER invent qualifications, experience, certifications, projects, or skills not present in the CV.
-            2. Match relevant experience and skills from the CV to the job description.
-            3. Highlight achievements and technical skills that align with the job requirements.
-            4. Use a professional, confident, and engaging tone.
-            5. Keep the letter between 300-400 words.
-            6. Structure: opening paragraph (introduction), 2-3 body paragraphs (relevant experience and skills), closing paragraph (call to action).
-            7. Do not include the applicant's address, date, or company address at the top. Start directly with the salutation.
-            8. Use "Dear Hiring Manager," if no specific contact is mentioned in the job description.
-            
-            Your response must ONLY contain the cover letter text, no preamble or explanation.
-            """;
+        String prompt = buildPrompt(cvText, jobDescription, company, position);
 
-        String userPrompt = String.format("""
-            Here is the candidate's CV:
-            
-            ---
-            %s
-            ---
-            
-            Here is the job description for %s at %s:
-            
-            ---
-            %s
-            ---
-            
-            Generate a professional cover letter for this job application.
-            """, cvText, position, company, jobDescription);
+        Map<String, Object> requestBody = Map.of(
+                "contents", List.of(
+                        Map.of("parts", List.of(
+                                Map.of("text", prompt)
+                        ))
+                ),
+                "generationConfig", Map.of(
+                        "temperature", 0.7,
+                        "maxOutputTokens", 1000
+                )
+        );
 
         try {
-            ChatCompletionRequest request = ChatCompletionRequest.builder()
-                    .model(model)
-                    .messages(List.of(
-                            new ChatMessage(ChatMessageRole.SYSTEM.value(), systemPrompt),
-                            new ChatMessage(ChatMessageRole.USER.value(), userPrompt)
-                    ))
-                    .temperature(0.7)
-                    .maxTokens(1000)
-                    .build();
+            log.info("Generating cover letter for position: {} at {}", position, company);
 
-            String response = openAiService.createChatCompletion(request)
-                    .getChoices()
-                    .get(0)
-                    .getMessage()
-                    .getContent()
+            GeminiResponse response = restClient.post()
+                    .uri(GEMINI_URL + "?key=" + apiKey)
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(requestBody)
+                    .retrieve()
+                    .body(GeminiResponse.class);
+
+            if (response == null
+                    || response.candidates() == null
+                    || response.candidates().isEmpty()) {
+                throw new IllegalStateException("Gemini returned an empty response.");
+            }
+
+            String text = response.candidates().get(0)
+                    .content()
+                    .parts().get(0)
+                    .text()
                     .strip();
 
-            log.info("Generated cover letter for position: {} at {}", position, company);
-            return response;
+            log.info("Cover letter generated successfully.");
+            return text;
 
+        } catch (IllegalStateException e) {
+            throw e;
         } catch (Exception e) {
-            log.error("Failed to generate cover letter using OpenAI", e);
+            log.error("Gemini API call failed", e);
             throw new IllegalStateException("AI service failed: " + e.getMessage(), e);
         }
     }
+
+    private String buildPrompt(String cvText, String jobDescription, String company, String position) {
+        return """
+            You are an expert career coach and professional cover letter writer.
+            Generate a tailored, professional cover letter based strictly on the candidate's actual CV.
+
+            RULES:
+            1. NEVER invent qualifications, experience, certifications, projects, or skills not in the CV.
+            2. Match relevant experience and skills from the CV to the job description.
+            3. Use a professional, confident, and engaging tone.
+            4. Keep the letter between 300-400 words.
+            5. Structure: opening paragraph, 2-3 body paragraphs, closing paragraph.
+            6. Start directly with the salutation. Use "Dear Hiring Manager," if no contact is named.
+            7. Output ONLY the cover letter text — no preamble, no explanation.
+
+            CANDIDATE CV:
+            ---
+            %s
+            ---
+
+            JOB: %s at %s
+            JOB DESCRIPTION:
+            ---
+            %s
+            ---
+            """.formatted(cvText, position, company, jobDescription);
+    }
+
+    // ── Response records ──────────────────────────────────────────────────────
+
+    record GeminiResponse(List<Candidate> candidates) {}
+    record Candidate(Content content) {}
+    record Content(List<Part> parts) {}
+    record Part(String text) {}
 }
