@@ -1419,7 +1419,7 @@ h1 {
   letter-spacing: 1px;
   cursor: pointer;
 }
-/* ── Gmail-style compose window ─────────────────────────────────────────── */
+/* ── Compose window (fixed bottom-right, Gmail style) ───────────────────── */
 .compose-window {
   position: fixed;
   bottom: 0;
@@ -1432,13 +1432,11 @@ h1 {
   border: 1px solid #e2e8e2;
   border-bottom: none;
   z-index: 100;
-  /* hidden by default — slides up when open */
-  transform: translateY(calc(100% - 48px));
-  transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1);
-  overflow: hidden;
+  animation: compose-slide-up 0.2s ease;
 }
-.compose-window--open {
-  transform: translateY(0);
+@keyframes compose-slide-up {
+  from { transform: translateY(20px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
 }
 .compose-window-header {
   height: 48px;
@@ -1448,29 +1446,23 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  cursor: pointer;
   border-radius: 12px 12px 0 0;
-  user-select: none;
 }
 .compose-window-header span {
   font-size: 13px;
   font-weight: 600;
 }
-.compose-window-actions {
-  display: flex;
-  gap: 4px;
-}
-.compose-window-actions .icon-button {
+.compose-close-btn {
   width: 28px;
   height: 28px;
   color: rgba(255,255,255,0.75);
   border-radius: 50%;
 }
-.compose-window-actions .icon-button:hover {
+.compose-close-btn:hover {
   background: rgba(255,255,255,0.15);
   color: #fff;
 }
-.compose-window-actions .icon-button svg {
+.compose-close-btn svg {
   width: 15px;
   height: 15px;
 }
@@ -1501,15 +1493,9 @@ h1 {
 }
 .compose-form textarea {
   display: block;
-  width: 100%;
   min-height: 200px;
   margin-top: 10px;
   padding: 0;
-  border: 0;
-  outline: 0;
-  resize: none;
-  color: #45544d;
-  font-size: 12px;
   line-height: 1.65;
 }
 .compose-dialog-footer {
