@@ -30,7 +30,7 @@ server:
 
 app:
   demo-data:
-    enabled: ${DEMO_DATA_ENABLED:true}
+    enabled: ${DEMO_DATA_ENABLED:false}
 
 gemini:
   api-key: ${GEMINI_API_KEY:}
