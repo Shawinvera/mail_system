@@ -28,6 +28,10 @@ export class App {
   readonly composeBody = signal('');
   readonly customCategories = signal<string[]>([]);
   readonly toastMessage = signal('');
+  readonly accountMenuOpen = signal(false);
+  readonly accounts = signal([
+    { name: 'Jordan Davis', email: 'jordan@email.com', initials: 'JD', active: true },
+  ]);
 
   readonly categories: { name: MailCategory; dot: string; count?: number }[] = [
     { name: 'Primary', dot: 'primary', count: 3 },
@@ -239,6 +243,44 @@ export class App {
     this.composeTo.set('');
     this.composeSubject.set('');
     this.composeBody.set('');
+  }
+
+  toggleAccountMenu(): void {
+    this.accountMenuOpen.update((v) => !v);
+  }
+
+  closeAccountMenu(): void {
+    this.accountMenuOpen.set(false);
+  }
+
+  switchAccount(email: string): void {
+    this.accounts.update((list) =>
+      list.map((a) => ({ ...a, active: a.email === email })),
+    );
+    this.showToast(`Switched to ${email}`);
+    this.closeAccountMenu();
+  }
+
+  addAccount(): void {
+    const name  = window.prompt('Full name for the new account:')?.trim();
+    const email = window.prompt('Email address:')?.trim();
+    if (!name || !email) return;
+    const initials = name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+    this.accounts.update((list) => [
+      ...list.map((a) => ({ ...a, active: false })),
+      { name, email, initials, active: true },
+    ]);
+    this.showToast(`Added account: ${email}`);
+    this.closeAccountMenu();
+  }
+
+  manageAccount(): void {
+    this.showToast('Account management coming soon.');
+    this.closeAccountMenu();
+  }
+
+  get activeAccount() {
+    return this.accounts().find((a) => a.active) ?? this.accounts()[0];
   }
 
   sendMessage(event: Event): void {

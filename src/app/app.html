@@ -251,13 +251,71 @@
         <div class="storage-track"><span></span></div>
         <p>6.8 GB of 10 GB used</p>
       </div>
-      <button class="profile-button" type="button">
-        <span class="avatar avatar-user">JD</span>
-        <span class="profile-copy"
-          ><strong>Jordan Davis</strong><small>jordan@email.com</small></span
-        >
-        <span class="profile-menu" aria-hidden="true">···</span>
-      </button>
+
+      <!-- Account menu -->
+      <div class="account-wrap">
+        @if (accountMenuOpen()) {
+          <div class="account-menu">
+            <!-- Account list -->
+            @for (account of accounts(); track account.email) {
+              <button class="account-menu-item" type="button" (click)="switchAccount(account.email)">
+                <span class="avatar avatar-user account-menu-avatar">{{ account.initials }}</span>
+                <span class="account-menu-copy">
+                  <strong>{{ account.name }}</strong>
+                  <small>{{ account.email }}</small>
+                </span>
+                @if (account.active) {
+                  <svg class="account-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M20 6 9 17l-5-5"/>
+                  </svg>
+                }
+              </button>
+            }
+
+            <div class="account-menu-divider"></div>
+
+            <!-- Add account -->
+            <button class="account-menu-action" type="button" (click)="addAccount()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M20 21a8 8 0 1 0-16 0"/>
+                <path d="M19 11v6M16 14h6"/>
+              </svg>
+              Add another account
+            </button>
+
+            <!-- Manage account -->
+            <button class="account-menu-action" type="button" (click)="manageAccount()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+              </svg>
+              Manage account
+            </button>
+
+            <div class="account-menu-divider"></div>
+
+            <!-- Sign out -->
+            <button class="account-menu-action account-menu-signout" type="button" (click)="showToast('Sign out coming soon.'); closeAccountMenu()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>
+              </svg>
+              Sign out
+            </button>
+          </div>
+          <!-- Click-away overlay -->
+          <div class="account-menu-overlay" (click)="closeAccountMenu()"></div>
+        }
+
+        <button class="profile-button" type="button" (click)="toggleAccountMenu()">
+          <span class="avatar avatar-user">{{ activeAccount.initials }}</span>
+          <span class="profile-copy">
+            <strong>{{ activeAccount.name }}</strong>
+            <small>{{ activeAccount.email }}</small>
+          </span>
+          <span class="profile-menu" aria-hidden="true">···</span>
+        </button>
+      </div>
     </div>
   </aside>
 

@@ -331,6 +331,115 @@ textarea:focus-visible {
   font-weight: 700;
   letter-spacing: 1px;
 }
+
+/* ── Account menu ────────────────────────────────────────────────────────── */
+.account-wrap {
+  position: relative;
+}
+.account-menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+}
+.account-menu {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1px solid #e4e9e5;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(26,42,35,.14);
+  z-index: 10;
+  overflow: hidden;
+  animation: menu-pop 0.15s ease;
+}
+@keyframes menu-pop {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.account-menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.account-menu-item:hover {
+  background: #f4f7f4;
+}
+.account-menu-avatar {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  font-size: 11px;
+}
+.account-menu-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.account-menu-copy strong {
+  font-size: 11px;
+  color: #2e3c38;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.account-menu-copy small {
+  font-size: 10px;
+  color: #8e9a95;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.account-check {
+  width: 15px;
+  height: 15px;
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--green);
+}
+.account-menu-divider {
+  height: 1px;
+  background: #edf0ed;
+  margin: 3px 0;
+}
+.account-menu-action {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  border: 0;
+  background: transparent;
+  font-size: 11px;
+  color: #3a4743;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.account-menu-action:hover {
+  background: #f4f7f4;
+}
+.account-menu-action svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: #6b7c77;
+}
+.account-menu-signout {
+  color: #c0392b;
+}
+.account-menu-signout svg {
+  color: #c0392b;
+}
 .main-content {
   min-width: 0;
   flex: 1;
