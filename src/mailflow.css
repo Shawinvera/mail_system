@@ -29,7 +29,9 @@ textarea:focus-visible {
 }
 .app-shell {
   min-height: 100vh;
+  height: 100%;
   display: flex;
+  align-items: stretch;
 }
 .sidebar {
   width: 248px;
@@ -443,6 +445,8 @@ textarea:focus-visible {
 .main-content {
   min-width: 0;
   flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 .topbar {
   height: 70px;
@@ -578,6 +582,9 @@ textarea:focus-visible {
   max-width: 1540px;
   margin: 0 auto;
   padding: 32px 38px 22px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 .welcome-row {
   margin-bottom: 23px;
@@ -652,8 +659,9 @@ h1 {
 .content-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.7fr) minmax(275px, 0.94fr);
-  align-items: start;
+  align-items: stretch;
   gap: 16px;
+  flex: 1;
 }
 .panel {
   overflow: hidden;
@@ -661,9 +669,13 @@ h1 {
   border-radius: 10px;
   background: #fff;
   box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
 }
 .inbox-panel {
   min-width: 0;
+  display: flex;
+  flex-direction: column;
 }
 .panel-header {
   display: flex;
@@ -802,6 +814,7 @@ h1 {
 }
 .message-list {
   min-height: 300px;
+  flex: 1;
 }
 .message-row {
   min-height: 63px;
@@ -1021,6 +1034,7 @@ h1 {
   min-width: 0;
   display: grid;
   gap: 13px;
+  align-content: start;
 }
 .compact-header {
   padding: 14px 14px 13px;
