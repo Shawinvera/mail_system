@@ -1,0 +1,171 @@
+<div class="settings-page">
+
+  <div class="settings-header">
+    <h1>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+        <rect x="3" y="5" width="18" height="14" rx="2"/>
+        <path d="m4 7 8 6 8-6"/>
+      </svg>
+      Connected Accounts
+    </h1>
+    <p>Connect your real Gmail, Outlook, or any email account to MailFlow.</p>
+  </div>
+
+  @if (errorMessage()) {
+    <div class="alert alert-error">{{ errorMessage() }}</div>
+  }
+  @if (successMessage()) {
+    <div class="alert alert-success">{{ successMessage() }}</div>
+  }
+
+  <!-- Connected accounts list -->
+  @if (accounts().length > 0) {
+    <div class="accounts-list">
+      @for (account of accounts(); track account.id) {
+        <div class="account-card">
+          <div class="account-card-left">
+            <span class="account-avatar">{{ account.emailAddress[0].toUpperCase() }}</span>
+            <div class="account-info">
+              <strong>{{ account.emailAddress }}</strong>
+              <small>{{ account.imapHost }} · Connected {{ account.connectedAt | date:'mediumDate' }}</small>
+            </div>
+          </div>
+          <div class="account-card-actions">
+            <button class="btn btn-secondary btn-sm" type="button"
+              [disabled]="syncing() === account.id"
+              (click)="sync(account.id)">
+              @if (syncing() === account.id) {
+                <span class="spinner"></span> Syncing...
+              } @else {
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M23 4v6h-6M1 20v-6h6"/>
+                  <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+                </svg>
+                Sync now
+              }
+            </button>
+            <button class="btn btn-danger btn-sm" type="button" (click)="disconnect(account.id)">
+              Disconnect
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Add account button -->
+  @if (!showForm()) {
+    <button class="btn-add-account" type="button" (click)="showForm.set(true)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M12 8v8M8 12h8"/>
+      </svg>
+      Add email account
+    </button>
+  }
+
+  <!-- Connection form -->
+  @if (showForm()) {
+    <div class="connect-card">
+      <div class="connect-card-header">
+        <h2>Connect your email</h2>
+        <button class="icon-close" type="button" (click)="showForm.set(false)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Provider quick-select -->
+      <div class="provider-row">
+        <button class="provider-btn" type="button"
+          (click)="imapHost = 'imap.gmail.com'; imapPort = 993">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <rect x="3" y="5" width="18" height="14" rx="2"/>
+            <path d="m4 7 8 6 8-6"/>
+          </svg>
+          Gmail
+        </button>
+        <button class="provider-btn" type="button"
+          (click)="imapHost = 'imap-mail.outlook.com'; imapPort = 993">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="M12 4v16M2 12h20"/>
+          </svg>
+          Outlook
+        </button>
+        <button class="provider-btn" type="button"
+          (click)="imapHost = 'imap.mail.yahoo.com'; imapPort = 993">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="m3 4 5 8-5 8h3l3.5-5.5L13 20h3l-5-8 5-8h-3l-3.5 5.5L6 4H3Z"/>
+          </svg>
+          Yahoo
+        </button>
+      </div>
+
+      <form (ngSubmit)="connect()">
+        <div class="form-group">
+          <label>Email address</label>
+          <input type="email" [(ngModel)]="emailAddress" name="emailAddress"
+            placeholder="you@gmail.com" required (blur)="detectHost()" />
+        </div>
+
+        <div class="form-group">
+          <label>
+            App Password
+            <a href="https://myaccount.google.com/apppasswords" target="_blank" class="help-link">
+              How to get one ↗
+            </a>
+          </label>
+          <div class="password-wrap">
+            <input [type]="showPassword ? 'text' : 'password'"
+              [(ngModel)]="appPassword" name="appPassword"
+              placeholder="xxxx xxxx xxxx xxxx" required />
+            <button type="button" class="toggle-pw" (click)="showPassword = !showPassword">
+              {{ showPassword ? 'Hide' : 'Show' }}
+            </button>
+          </div>
+          <small class="field-hint">Use your 16-character Google App Password, not your Gmail password.</small>
+        </div>
+
+        <details class="advanced">
+          <summary>Advanced (IMAP settings)</summary>
+          <div class="form-group">
+            <label>IMAP Host</label>
+            <input type="text" [(ngModel)]="imapHost" name="imapHost" required />
+          </div>
+          <div class="form-group">
+            <label>IMAP Port</label>
+            <input type="number" [(ngModel)]="imapPort" name="imapPort" required />
+          </div>
+        </details>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" [disabled]="connecting()">
+            @if (connecting()) {
+              <span class="spinner"></span> Connecting...
+            } @else {
+              Connect account
+            }
+          </button>
+          <button type="button" class="btn btn-secondary" (click)="showForm.set(false)">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+
+  <!-- Help box -->
+  <div class="help-box">
+    <strong>How to get a Gmail App Password</strong>
+    <ol>
+      <li>Go to your <a href="https://myaccount.google.com/security" target="_blank">Google Account Security</a></li>
+      <li>Make sure <strong>2-Step Verification</strong> is turned on</li>
+      <li>Search for <strong>App Passwords</strong> and open it</li>
+      <li>Select <strong>Mail</strong> → <strong>Windows Computer</strong> → <strong>Generate</strong></li>
+      <li>Copy the 16-character password and paste it above</li>
+    </ol>
+  </div>
+
+</div>

@@ -57,6 +57,15 @@ export interface CoverLetterResponse {
   generatedAt: string;
 }
 
+export interface MailAccountResponse {
+  id: number;
+  emailAddress: string;
+  imapHost: string;
+  imapPort: number;
+  connectedAt: string;
+  active: boolean;
+}
+
 @Injectable({ providedIn: 'root' })
 export class EmailService {
   private readonly apiUrl = 'http://localhost:8080/api';
@@ -133,6 +142,29 @@ export class EmailService {
       headers: this.sessionHeaders(),
       responseType: 'blob',
     });
+  }
+
+  // ── Mail Account (IMAP) ───────────────────────────────────────────────────
+
+  connectMailAccount(emailAddress: string, imapHost: string, imapPort: number, appPassword: string): Observable<MailAccountResponse> {
+    return this.http.post<MailAccountResponse>(`${this.apiUrl}/mail-accounts`,
+      { emailAddress, imapHost, imapPort, appPassword },
+      { headers: this.sessionHeaders() });
+  }
+
+  listMailAccounts(): Observable<MailAccountResponse[]> {
+    return this.http.get<MailAccountResponse[]>(`${this.apiUrl}/mail-accounts`,
+      { headers: this.sessionHeaders() });
+  }
+
+  syncMailAccount(id: number): Observable<{ newEmails: number }> {
+    return this.http.post<{ newEmails: number }>(`${this.apiUrl}/mail-accounts/${id}/sync`, {},
+      { headers: this.sessionHeaders() });
+  }
+
+  disconnectMailAccount(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/mail-accounts/${id}`,
+      { headers: this.sessionHeaders() });
   }
 
   // ── Email ─────────────────────────────────────────────────────────────────

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { CareerAssistantComponent } from './career-assistant.component';
+import { MailSettingsComponent } from './mail-settings.component';
 import { EmailService } from './email.service';
 import { MailCategory, MailMessage } from './email.model';
 
@@ -7,7 +8,7 @@ import { MailCategory, MailMessage } from './email.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-root',
   templateUrl: './app.html',
-  imports: [CareerAssistantComponent],
+  imports: [CareerAssistantComponent, MailSettingsComponent],
 })
 export class App {
   private readonly emailService = inject(EmailService);
@@ -18,6 +19,7 @@ export class App {
   readonly backendError = this.emailService.error;
   readonly activeView = signal('Overview');
   readonly showCareerAssistant = signal(false);
+  readonly showMailSettings = signal(false);
   readonly activeTab = signal('All mail');
   readonly searchQuery = signal('');
   readonly unreadOnly = signal(false);
@@ -94,12 +96,21 @@ export class App {
     this.unreadOnly.set(false);
     this.selectedEmail.set(null);
     this.showCareerAssistant.set(false);
+    this.showMailSettings.set(false);
     this.refreshEmails();
   }
 
   openCareerAssistant(): void {
     this.showCareerAssistant.set(true);
+    this.showMailSettings.set(false);
     this.activeView.set('AI Career Assistant');
+    this.selectedEmail.set(null);
+  }
+
+  openMailSettings(): void {
+    this.showMailSettings.set(true);
+    this.showCareerAssistant.set(false);
+    this.activeView.set('Connected Accounts');
     this.selectedEmail.set(null);
   }
 

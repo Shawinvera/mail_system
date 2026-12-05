@@ -108,6 +108,18 @@
           </svg>
           <span>AI Career Assistant</span>
         </button>
+        <button
+          class="nav-item"
+          type="button"
+          [class.active]="activeView() === 'Connected Accounts'"
+          (click)="openMailSettings()"
+        >
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <rect x="3" y="5" width="18" height="14" rx="2"/>
+            <path d="m4 7 8 6 8-6"/>
+          </svg>
+          <span>Connected Accounts</span>
+        </button>
       </nav>
     </div>
 
@@ -362,6 +374,8 @@
     <div class="page-content">
       @if (showCareerAssistant()) {
         <app-career-assistant></app-career-assistant>
+      } @else if (showMailSettings()) {
+        <app-mail-settings></app-mail-settings>
       } @else {
       <section class="welcome-row">
         <div>

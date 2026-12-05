@@ -37,4 +37,6 @@ public interface EmailMessageRepository extends JpaRepository<EmailMessage, Long
     long countByCategory(MailCategory category);
 
     long countByCategoryAndUnreadTrue(MailCategory category);
+
+    boolean existsBySubjectAndReceivedAt(String subject, java.time.Instant receivedAt);
 }
