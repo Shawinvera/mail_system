@@ -78,7 +78,7 @@ textarea:focus-visible {
   padding: 0 12px;
   background: var(--green);
   color: #fff;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
   transition:
@@ -97,7 +97,7 @@ textarea:focus-visible {
 }
 .compose-shortcut {
   margin-left: auto;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
   color: rgba(255, 255, 255, 0.7);
 }
@@ -108,7 +108,7 @@ textarea:focus-visible {
   margin: 0;
   padding: 0 9px 10px;
   color: #a1aaa7;
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1.2;
   font-weight: 700;
   letter-spacing: 1.12px;
@@ -155,7 +155,7 @@ textarea:focus-visible {
   padding: 0 10px;
   text-align: left;
   color: #687571;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
   cursor: pointer;
   transition:
@@ -197,7 +197,7 @@ textarea:focus-visible {
 .nav-count {
   margin-left: auto;
   color: #95a09c;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
 }
 .accent-count {
@@ -257,7 +257,7 @@ textarea:focus-visible {
   display: flex;
   justify-content: space-between;
   color: #586762;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
 }
 .storage-heading span:last-child {
@@ -280,7 +280,7 @@ textarea:focus-visible {
 .storage-card p {
   margin: 0;
   color: #9aa39f;
-  font-size: 9px;
+  font-size: 10px;
 }
 .profile-button {
   width: 100%;
@@ -302,7 +302,7 @@ textarea:focus-visible {
   display: grid;
   place-items: center;
   flex: 0 0 31px;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
 }
 .avatar-user {
@@ -317,13 +317,13 @@ textarea:focus-visible {
 .profile-copy strong {
   overflow: hidden;
   color: #3a4743;
-  font-size: 10px;
+  font-size: 11px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .profile-copy small {
   color: #96a09c;
-  font-size: 9px;
+  font-size: 10px;
 }
 .profile-menu {
   margin-left: auto;
@@ -377,7 +377,7 @@ textarea:focus-visible {
   width: 34px;
   height: 34px;
   flex: 0 0 34px;
-  font-size: 11px;
+  font-size: 14px;
 }
 .account-menu-copy {
   display: flex;
@@ -386,14 +386,14 @@ textarea:focus-visible {
   min-width: 0;
 }
 .account-menu-copy strong {
-  font-size: 11px;
+  font-size: 14px;
   color: #2e3c38;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .account-menu-copy small {
-  font-size: 10px;
+  font-size: 11px;
   color: #8e9a95;
   white-space: nowrap;
   overflow: hidden;
@@ -419,7 +419,7 @@ textarea:focus-visible {
   padding: 9px 14px;
   border: 0;
   background: transparent;
-  font-size: 11px;
+  font-size: 14px;
   color: #3a4743;
   text-align: left;
   cursor: pointer;
@@ -458,7 +458,7 @@ textarea:focus-visible {
   align-items: center;
   gap: 10px;
   color: #99a39f;
-  font-size: 11px;
+  font-size: 14px;
 }
 .breadcrumbs strong {
   color: #4a5853;
@@ -497,7 +497,7 @@ textarea:focus-visible {
   outline: 0;
   background: transparent;
   color: #46534f;
-  font-size: 10px;
+  font-size: 11px;
 }
 .search-box input::placeholder {
   color: #aab3af;
@@ -571,7 +571,7 @@ textarea:focus-visible {
   height: 25px;
   border-radius: 50%;
   color: #85918c;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
 }
 .page-content {
@@ -592,7 +592,7 @@ textarea:focus-visible {
   align-items: center;
   gap: 7px;
   color: #9aa5a0;
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 1.15px;
   font-weight: 700;
 }
@@ -623,7 +623,7 @@ h1 {
 .welcome-subtitle {
   margin: 0;
   color: #899590;
-  font-size: 11px;
+  font-size: 14px;
 }
 .date-button {
   height: 32px;
@@ -635,7 +635,7 @@ h1 {
   border-radius: 6px;
   background: #fff;
   color: #606e68;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -647,7 +647,7 @@ h1 {
 .chevron {
   margin-left: 4px;
   color: #98a49f;
-  font-size: 12px;
+  font-size: 14px;
 }
 .content-grid {
   display: grid;
@@ -683,7 +683,7 @@ h1 {
 .focus-heading h2 {
   margin: 0;
   color: #34423d;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.3;
   font-weight: 750;
   letter-spacing: -0.25px;
@@ -691,7 +691,7 @@ h1 {
 .panel-subtitle {
   margin: 4px 0 0;
   color: #9aa49f;
-  font-size: 9px;
+  font-size: 10px;
 }
 .new-badge {
   padding: 3px 6px;
@@ -732,7 +732,7 @@ h1 {
 }
 .list-icon,
 .grid-icon {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1;
 }
 .filter-button,
@@ -746,7 +746,7 @@ h1 {
   color: var(--green);
 }
 .more-button {
-  font-size: 15px;
+  font-size: 16px;
   letter-spacing: 1px;
 }
 .mail-tabs {
@@ -769,7 +769,7 @@ h1 {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -842,7 +842,7 @@ h1 {
   border-radius: 9px;
   color: #fff;
   font-family: Manrope, sans-serif;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 800;
 }
 .avatar-northstar {
@@ -882,7 +882,7 @@ h1 {
 .sender-name {
   overflow: hidden;
   color: #65736d;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -935,7 +935,7 @@ h1 {
   margin: 4px 0 3px;
   overflow: hidden;
   color: #53615b;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -963,7 +963,7 @@ h1 {
   border: 0;
   background: transparent;
   color: #c1c9c4;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1;
   cursor: pointer;
 }
@@ -994,7 +994,7 @@ h1 {
   border-radius: 5px;
   background: #fff;
   color: #6a7972;
-  font-size: 14px;
+  font-size: 16px;
   cursor: pointer;
 }
 .pagination button:disabled {
@@ -1009,13 +1009,13 @@ h1 {
   padding: 20px;
   color: #98a39d;
   text-align: center;
-  font-size: 11px;
+  font-size: 14px;
 }
 .empty-state strong {
   margin-bottom: 6px;
   color: #5c6a64;
   font-family: Manrope, sans-serif;
-  font-size: 13px;
+  font-size: 14px;
 }
 .right-column {
   min-width: 0;
@@ -1050,7 +1050,7 @@ h1 {
   border-radius: 6px;
   background: white;
   color: #8f9c95;
-  font-size: 13px;
+  font-size: 14px;
   cursor: pointer;
 }
 .job-highlight {
@@ -1073,7 +1073,7 @@ h1 {
   background: #e9f1e8;
   color: #52795f;
   font-family: Manrope, sans-serif;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 800;
 }
 .job-highlight-copy {
@@ -1084,7 +1084,7 @@ h1 {
 .job-highlight-copy strong {
   overflow: hidden;
   color: #45534d;
-  font-size: 9px;
+  font-size: 10px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -1132,7 +1132,7 @@ h1 {
 .interview-calendar strong {
   color: #b77757;
   font-family: Manrope, sans-serif;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.1;
 }
 .interview-calendar span {
@@ -1147,7 +1147,7 @@ h1 {
 }
 .interview-details strong {
   color: #54615b;
-  font-size: 9px;
+  font-size: 10px;
 }
 .interview-details span {
   color: #9ca6a1;
@@ -1161,7 +1161,7 @@ h1 {
   border-radius: 6px;
   background: #fff;
   color: #7d8b84;
-  font-size: 14px;
+  font-size: 16px;
   cursor: pointer;
 }
 .calendar-add:hover {
@@ -1229,10 +1229,10 @@ h1 {
   border-radius: 7px;
   background: #fff5e9;
   color: #dc9a56;
-  font-size: 13px;
+  font-size: 14px;
 }
 .focus-heading h2 {
-  font-size: 11px;
+  font-size: 14px;
 }
 .focus-heading p {
   margin: 3px 0 0;
@@ -1244,7 +1244,7 @@ h1 {
   height: 23px;
   margin-left: auto;
   border: 0;
-  font-size: 14px;
+  font-size: 16px;
 }
 .focus-item {
   width: 100%;
@@ -1295,11 +1295,11 @@ h1 {
 .focus-checkmark {
   margin-left: auto;
   color: #a4aea9;
-  font-size: 11px;
+  font-size: 14px;
 }
 .focus-checkmark {
   color: #5ba47e;
-  font-size: 10px;
+  font-size: 11px;
 }
 .focus-all {
   width: 100%;
@@ -1340,7 +1340,7 @@ h1 {
 }
 .footer-heart {
   color: #d8927f;
-  font-size: 9px;
+  font-size: 10px;
 }
 .reader-panel {
   padding: 14px;
@@ -1365,7 +1365,7 @@ h1 {
 .reader-subject {
   margin: 13px 0;
   color: #34423d;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.4;
   letter-spacing: -0.35px;
 }
@@ -1384,7 +1384,7 @@ h1 {
 }
 .reader-sender-copy strong {
   color: #53615b;
-  font-size: 9px;
+  font-size: 10px;
 }
 .reader-sender-copy small {
   overflow: hidden;
@@ -1408,7 +1408,7 @@ h1 {
   align-items: center;
   gap: 6px;
   color: #4d7f65;
-  font-size: 9px;
+  font-size: 10px;
 }
 .intelligence-title > span:first-child {
   color: #d89d5b;
@@ -1426,7 +1426,7 @@ h1 {
 .intelligence-card > p {
   margin: 9px 0;
   color: #718079;
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1.55;
 }
 .job-facts {
@@ -1489,7 +1489,7 @@ h1 {
   min-height: 140px;
   padding: 12px 1px;
   color: #69766f;
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1.65;
   white-space: pre-line;
 }
@@ -1509,7 +1509,7 @@ h1 {
   gap: 6px;
   background: var(--green);
   color: #fff;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -1524,7 +1524,7 @@ h1 {
   border-radius: 6px;
   background: #fff;
   color: #829089;
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 1px;
   cursor: pointer;
 }
@@ -1558,7 +1558,7 @@ h1 {
   border-radius: 12px 12px 0 0;
 }
 .compose-window-header span {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
 }
 .compose-close-btn {
@@ -1585,7 +1585,7 @@ h1 {
   gap: 12px;
   border-top: 1px solid #eff2ef;
   color: #8e9a94;
-  font-size: 10px;
+  font-size: 11px;
 }
 .compose-field span {
   width: 44px;
@@ -1598,7 +1598,7 @@ h1 {
   outline: 0;
   resize: none;
   color: #45544d;
-  font-size: 12px;
+  font-size: 14px;
 }
 .compose-form textarea {
   display: block;
@@ -1617,7 +1617,7 @@ h1 {
 }
 .demo-hint {
   color: #a1aaa5;
-  font-size: 9px;
+  font-size: 10px;
 }
 .send-button {
   height: 33px;
@@ -1629,7 +1629,7 @@ h1 {
   gap: 7px;
   background: var(--green);
   color: #fff;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -1648,7 +1648,7 @@ h1 {
   border-radius: 8px;
   background: #fff;
   color: #437e62;
-  font-size: 11px;
+  font-size: 14px;
   box-shadow: 0 8px 22px rgba(30, 60, 44, 0.12);
 }
 @media (min-width: 1500px) {
@@ -1787,7 +1787,7 @@ h1 {
   }
   .breadcrumbs {
     gap: 6px;
-    font-size: 9px;
+    font-size: 10px;
   }
   .topbar-actions {
     gap: 7px;
@@ -1816,7 +1816,7 @@ h1 {
     height: 29px;
     gap: 4px;
     padding: 0 7px;
-    font-size: 9px;
+    font-size: 10px;
   }
   .date-button svg,
   .chevron {
@@ -1879,16 +1879,16 @@ h1 {
   }
 
   .compose-button {
-    font-size: 14px;
+    font-size: 16px;
   }
 
   .section-label {
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .nav-item {
     min-height: 38px;
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .nav-count,
@@ -1896,13 +1896,13 @@ h1 {
   .profile-copy small,
   .storage-heading,
   .storage-card p {
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .breadcrumbs,
   .search-box input,
   .date-button {
-    font-size: 12px;
+    font-size: 14px;
   }
 
   .eyebrow,
@@ -1910,7 +1910,7 @@ h1 {
   .stat-label,
   .panel-subtitle,
   .stat-value > span {
-    font-size: 11px;
+    font-size: 14px;
   }
 
   h1 {
@@ -1931,13 +1931,13 @@ h1 {
   .job-panel-footer,
   .privacy-note,
   .page-footer {
-    font-size: 9px;
+    font-size: 10px;
   }
 
   .panel-title-row h2,
   .focus-heading h2,
   .reader-subject {
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .mail-tab,
@@ -1957,15 +1957,15 @@ h1 {
   .intelligence-card > p,
   .action-callout strong,
   .email-body {
-    font-size: 10px;
-  }
-
-  .message-subject {
     font-size: 11px;
   }
 
+  .message-subject {
+    font-size: 14px;
+  }
+
   .message-excerpt {
-    font-size: 9px;
+    font-size: 10px;
   }
 
   .job-status,
@@ -1984,12 +1984,12 @@ h1 {
   .compose-form textarea,
   .send-button,
   .demo-hint {
-    font-size: 12px;
+    font-size: 14px;
   }
 
   .reader-eyebrow,
   .intelligence-title,
   .reply-button {
-    font-size: 10px;
+    font-size: 11px;
   }
 }
