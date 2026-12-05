@@ -31,7 +31,7 @@ public class CvProfile {
     private String fileName;
 
     /** Full plain-text extracted from the CV file. */
-    @Column(nullable = false, columnDefinition = "text")
+    @Column(nullable = false, columnDefinition = "TEXT")
     private String extractedText;
 
     @Column(nullable = false)

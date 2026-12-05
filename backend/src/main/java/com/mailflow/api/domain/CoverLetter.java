@@ -31,11 +31,11 @@ public class CoverLetter {
     private String position;
 
     /** The job description text the user provided. */
-    @Column(nullable = false, columnDefinition = "text")
+    @Column(nullable = false, columnDefinition = "TEXT")
     private String jobDescription;
 
     /** The AI-generated cover letter content. */
-    @Column(nullable = false, columnDefinition = "text")
+    @Column(nullable = false, columnDefinition = "TEXT")
     private String content;
 
     @Column(nullable = false)

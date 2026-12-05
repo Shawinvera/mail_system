@@ -30,7 +30,7 @@ public class EmailMessage {
     @Column(nullable = false, length = 500)
     private String excerpt;
 
-    @Column(nullable = false, columnDefinition = "text")
+    @Column(nullable = false, columnDefinition = "TEXT")
     private String body;
 
     @Enumerated(EnumType.STRING)

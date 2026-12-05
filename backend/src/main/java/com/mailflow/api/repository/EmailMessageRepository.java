@@ -20,7 +20,7 @@ public interface EmailMessageRepository extends JpaRepository<EmailMessage, Long
                    or lower(email.senderName) like lower(concat('%', :search, '%'))
                    or lower(email.senderEmail) like lower(concat('%', :search, '%'))
                    or lower(email.subject) like lower(concat('%', :search, '%'))
-                   or lower(email.body) like lower(concat('%', :search, '%'))
+                   or lower(email.summary) like lower(concat('%', :search, '%'))
                    or lower(email.company) like lower(concat('%', :search, '%')))
             order by email.receivedAt desc
             """)
