@@ -1993,3 +1993,183 @@ h1 {
     font-size: 11px;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE — mobile-first additions (desktop unchanged above 860px)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Hamburger toggle button (hidden on desktop) ─────────────────────────── */
+.sidebar-toggle {
+  display: none;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #4a5853;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+.sidebar-toggle:hover { background: #f2f5f2; }
+.sidebar-toggle svg { width: 20px; height: 20px; }
+
+/* Backdrop that closes sidebar on mobile tap-outside */
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 39;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 860px) {
+  /* Show hamburger in topbar */
+  .sidebar-toggle { display: inline-flex; }
+
+  /* Sidebar becomes a drawer */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    z-index: 40;
+    width: 260px !important;
+    flex-basis: 260px !important;
+    padding: 27px 17px 16px !important;
+    align-items: stretch !important;
+    transform: translateX(-100%);
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 4px 0 24px rgba(0,0,0,0.12);
+  }
+  .sidebar.sidebar--open {
+    transform: translateX(0);
+  }
+
+  /* Restore all hidden text in drawer mode */
+  .sidebar.sidebar--open .brand > span:last-child,
+  .sidebar.sidebar--open .compose-button > span:not(.compose-icon),
+  .sidebar.sidebar--open .section-label,
+  .sidebar.sidebar--open .section-heading,
+  .sidebar.sidebar--open .nav-item > span:not(.nav-icon):not(.category-dot),
+  .sidebar.sidebar--open .storage-card,
+  .sidebar.sidebar--open .profile-copy,
+  .sidebar.sidebar--open .profile-menu {
+    display: revert;
+  }
+  .sidebar.sidebar--open .compose-button {
+    width: 100%;
+    height: 43px;
+    margin: 31px 0;
+    justify-content: flex-start;
+    padding: 0 12px;
+  }
+  .sidebar.sidebar--open .nav-item {
+    width: 100%;
+    min-height: 36px;
+    justify-content: flex-start;
+    padding: 0 10px;
+  }
+  .sidebar.sidebar--open .category-dot {
+    width: 8px;
+    height: 8px;
+  }
+  .sidebar.sidebar--open .profile-button {
+    justify-content: flex-start;
+    padding: 7px 4px;
+  }
+
+  /* Show backdrop when sidebar is open */
+  .sidebar-backdrop { display: block; }
+
+  /* Main content fills full width (sidebar is out of flow) */
+  .main-content { width: 100%; }
+
+  /* Topbar: add hamburger, shrink search */
+  .topbar {
+    gap: 10px;
+  }
+  .topbar-actions {
+    gap: 8px;
+  }
+  .search-box {
+    width: min(44vw, 200px);
+  }
+
+  /* Content grid: single column */
+  .content-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  /* Right column: stacked single column */
+  .right-column {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  /* Topbar: very small screens */
+  .topbar { padding: 0 12px; gap: 8px; }
+  .search-box { width: min(38vw, 160px); height: 32px; }
+  .search-box kbd { display: none; }
+  .help-button { display: none; }
+  .topbar-actions { gap: 6px; }
+
+  /* Page content */
+  .page-content { padding: 16px 12px 16px; }
+
+  /* Welcome row: stack vertically */
+  .welcome-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  /* Inbox panel header: stack on small screens */
+  .inbox-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    min-height: auto;
+    padding: 12px 14px;
+  }
+  .inbox-controls { width: 100%; justify-content: flex-end; }
+
+  /* Mail tabs scroll */
+  .mail-tabs { gap: 12px; }
+
+  /* Message rows: tighter */
+  .message-row { padding: 0 10px; min-height: 56px; }
+  .message-open { gap: 7px; }
+
+  /* Compose window: full-width on mobile */
+  .compose-window {
+    right: 0;
+    left: 0;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 16px 16px 0 0;
+  }
+
+  /* Right column: single column */
+  .right-column { grid-template-columns: 1fr; }
+
+  /* Reader panel: more compact */
+  .reader-panel { padding: 10px; }
+  .intelligence-card { padding: 9px; }
+  .email-body { font-size: 13px; }
+
+  /* Toast: full-width */
+  .toast { right: 10px; left: 10px; bottom: 10px; }
+}
+
+@media (max-width: 400px) {
+  .topbar { padding: 0 10px; }
+  .search-box { width: 32vw; }
+  .message-subject { font-size: 12px; }
+  .sender-name { font-size: 11px; }
+  .page-content { padding: 12px 8px; }
+}

@@ -20,6 +20,10 @@ export class App {
   readonly activeView = signal('Overview');
   readonly showCareerAssistant = signal(false);
   readonly showMailSettings = signal(false);
+  readonly sidebarOpen = signal(false);
+
+  toggleSidebar(): void { this.sidebarOpen.update(v => !v); }
+  closeSidebar(): void  { this.sidebarOpen.set(false); }
   readonly activeTab = signal('All mail');
   readonly searchQuery = signal('');
   readonly unreadOnly = signal(false);
@@ -97,6 +101,7 @@ export class App {
     this.selectedEmail.set(null);
     this.showCareerAssistant.set(false);
     this.showMailSettings.set(false);
+    this.sidebarOpen.set(false);
     this.refreshEmails();
   }
 
@@ -105,6 +110,7 @@ export class App {
     this.showMailSettings.set(false);
     this.activeView.set('AI Career Assistant');
     this.selectedEmail.set(null);
+    this.sidebarOpen.set(false);
   }
 
   openMailSettings(): void {
@@ -112,6 +118,7 @@ export class App {
     this.showCareerAssistant.set(false);
     this.activeView.set('Connected Accounts');
     this.selectedEmail.set(null);
+    this.sidebarOpen.set(false);
   }
 
   selectTab(tab: string): void {

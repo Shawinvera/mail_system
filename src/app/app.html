@@ -1,5 +1,5 @@
 ﻿<div class="app-shell">
-  <aside class="sidebar" aria-label="Main navigation">
+  <aside class="sidebar" [class.sidebar--open]="sidebarOpen()" aria-label="Main navigation">
     <a class="brand" href="#" aria-label="MailFlow home" (click)="selectView('Overview')">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 32 32" fill="none">
@@ -331,8 +331,18 @@
     </div>
   </aside>
 
+  <!-- Mobile sidebar backdrop -->
+  @if (sidebarOpen()) {
+    <div class="sidebar-backdrop" (click)="closeSidebar()"></div>
+  }
+
   <main class="main-content">
     <header class="topbar">
+      <button class="sidebar-toggle" type="button" aria-label="Toggle navigation" (click)="toggleSidebar()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 6h18M3 12h18M3 18h18"/>
+        </svg>
+      </button>
       <div class="breadcrumbs">
         <span>Workspace</span><span class="breadcrumb-slash">/</span
         ><strong>{{ activeView() }}</strong>
