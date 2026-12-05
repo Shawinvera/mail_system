@@ -2289,3 +2289,11 @@ h1 {
     height: 24px;
   }
 }
+
+/* ── Hide sidebar items that are duplicated in the mobile bottom nav ──────── */
+@media (max-width: 860px) {
+  /* These four are already in the bottom bar */
+  .mobile-hide-on-nav {
+    display: none !important;
+  }
+}
